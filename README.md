@@ -90,22 +90,62 @@ These types are built from basic types and include collections or structures.
 | `chan`    | `var ch chan int = make(chan int)` | Channel for goroutine communication.                                   | `%p` (pointer)        | `0xc0000a4000` |
 | `func`    | `var f func() = func() { fmt.Println("hi") }` | Function type.                                                | `%p`                  | `0x...` (address) |
 
-### Common Formatting Verbs
-- `%v`: Prints the value in default format (e.g., `15.5` for a float64).
-- `%#v`: Prints the value in Go syntax (e.g., `15.5` for float64, `"Hello World!"` for strings with quotes).
-- `%T`: Prints the type of the value (e.g., `float64` or `string`).
-- `%%`: Prints a literal percent sign (`%`).
+### General Formatting Verbs
+The following verbs can be used with all data types:
 
-### Number Formatting Examples
-For integers, you can format them in different bases before printing the number:
+| Verb | Description |
+|------|-------------|
+| `%v` | Prints the value in the default format |
+| `%#v` | Prints the value in Go-syntax format |
+| `%T` | Prints the type of the value |
+| `%%` | Prints the % sign |
 
-- **Decimal**: `fmt.Printf("Decimal: %d", 42)` → `Decimal: 42`
-- **Binary**: `fmt.Printf("Binary: %b", 42)` → `Binary: 101010`
-- **Octal**: `fmt.Printf("Octal: %o", 42)` → `Octal: 52`
-- **Hexadecimal (lowercase)**: `fmt.Printf("Hex: %x", 42)` → `Hex: 2a`
-- **Hexadecimal (uppercase)**: `fmt.Printf("Hex: %X", 42)` → `Hex: 2A`
+### Integer Formatting Verbs
+The following verbs can be used with the integer data type:
 
-For floats, you can control precision: `fmt.Printf("Float: %.2f", 3.14159)` → `Float: 3.14`
+| Verb | Description |
+|------|-------------|
+| `%b` | Base 2 |
+| `%d` | Base 10 |
+| `%+d` | Base 10 and always show sign |
+| `%o` | Base 8 |
+| `%O` | Base 8, with leading 0o |
+| `%x` | Base 16, lowercase |
+| `%X` | Base 16, uppercase |
+| `%#x` | Base 16, with leading 0x |
+| `%4d` | Pad with spaces (width 4, right justified) |
+| `%-4d` | Pad with spaces (width 4, left justified) |
+| `%04d` | Pad with zeroes (width 4) |
+
+### String Formatting Verbs
+The following verbs can be used with the string data type:
+
+| Verb | Description |
+|------|-------------|
+| `%s` | Prints the value as plain string |
+| `%q` | Prints the value as a double-quoted string |
+| `%8s` | Prints the value as plain string (width 8, right justified) |
+| `%-8s` | Prints the value as plain string (width 8, left justified) |
+| `%x` | Prints the value as hex dump of byte values |
+| `% x` | Prints the value as hex dump with spaces |
+
+### Boolean Formatting Verbs
+The following verb can be used with the boolean data type:
+
+| Verb | Description |
+|------|-------------|
+| `%t` | Value of the boolean operator in true or false format (same as using %v) |
+
+### Float Formatting Verbs
+The following verbs can be used with the float data type:
+
+| Verb | Description |
+|------|-------------|
+| `%e` | Scientific notation with 'e' as exponent |
+| `%f` | Decimal point, no exponent |
+| `%.2f` | Default width, precision 2 |
+| `%6.2f` | Width 6, precision 2 |
+| `%g` | Exponent as needed, only necessary digits |
 
 ### Additional Notes
 - **Default Verbs**: `%v` is a catch-all that works for most types, printing in a default format. `%#v` prints in Go syntax (useful for debugging).
@@ -115,5 +155,66 @@ For floats, you can control precision: `fmt.Printf("Float: %.2f", 3.14159)` → 
 - **Width and Precision**: Many verbs support width (e.g., `%10d`) and precision (e.g., `%.2f`) for formatting.
 - **Errors**: If you mismatch verbs and types (like using `%d` for a `bool`), Go will panic at runtime. Always match the verb to the type.
 - **Zero Values**: Uninitialized variables have zero values (e.g., `false` for `bool`, `0` for numbers, `""` for strings).
+
+### Examples from W3Schools
+Here are some examples of formatting verbs in action:
+
+**General verbs:**
+```go
+var i = 15.5
+var txt = "Hello World!"
+fmt.Printf("%v\n", i)    // 15.5
+fmt.Printf("%#v\n", i)   // 15.5
+fmt.Printf("%v%%\n", i)  // 15.5%
+fmt.Printf("%T\n", i)    // float64
+fmt.Printf("%v\n", txt)  // Hello World!
+fmt.Printf("%#v\n", txt) // "Hello World!"
+fmt.Printf("%T\n", txt)  // string
+```
+
+**Integer verbs:**
+```go
+var i = 15
+fmt.Printf("%b\n", i)   // 1111
+fmt.Printf("%d\n", i)   // 15
+fmt.Printf("%+d\n", i)  // +15
+fmt.Printf("%o\n", i)   // 17
+fmt.Printf("%O\n", i)   // 0o17
+fmt.Printf("%x\n", i)   // f
+fmt.Printf("%X\n", i)   // F
+fmt.Printf("%#x\n", i)  // 0xf
+fmt.Printf("%4d\n", i)  //   15
+fmt.Printf("%-4d\n", i) // 15
+fmt.Printf("%04d\n", i) // 0015
+```
+
+**String verbs:**
+```go
+var txt = "Hello"
+fmt.Printf("%s\n", txt)   // Hello
+fmt.Printf("%q\n", txt)   // "Hello"
+fmt.Printf("%8s\n", txt)  //     Hello
+fmt.Printf("%-8s\n", txt) // Hello
+fmt.Printf("%x\n", txt)   // 48656c6c6f
+fmt.Printf("% x\n", txt)  // 48 65 6c 6c 6f
+```
+
+**Boolean verbs:**
+```go
+var i = true
+var j = false
+fmt.Printf("%t\n", i) // true
+fmt.Printf("%t\n", j) // false
+```
+
+**Float verbs:**
+```go
+var i = 3.141
+fmt.Printf("%e\n", i)   // 3.141000e+00
+fmt.Printf("%f\n", i)   // 3.141000
+fmt.Printf("%.2f\n", i) // 3.14
+fmt.Printf("%6.2f\n", i)//   3.14
+fmt.Printf("%g\n", i)   // 3.141
+```
 
 For more details, refer to the official Go documentation on [fmt](https://golang.org/pkg/fmt/) and [types](https://golang.org/ref/spec#Types).
