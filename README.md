@@ -22,6 +22,7 @@ This program introduces several fundamental Go concepts:
 3. Run the program with: `go run hello.go`
 
 You should see:
+
 ```
 Hello World!
 ```
@@ -35,6 +36,7 @@ Hello World!
 ## Next Steps for Learning Go
 
 After understanding this basic program, you might want to explore:
+
 - Variables and data types
 - Functions and return values
 - Control structures (if/else, loops)
@@ -42,3 +44,6 @@ After understanding this basic program, you might want to explore:
 - Creating custom packages
 
 Happy coding!
+
+- there can only be one main function in a module
+- println for printing normal text while **Printf** to print text and variables
