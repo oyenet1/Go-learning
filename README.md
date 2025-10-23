@@ -46,4 +46,4 @@ After understanding this basic program, you might want to explore:
 Happy coding!
 
 - there can only be one main function in a module
-- println for printing normal text while **Printf** to print text and variables
+- **Println** for printing normal text while **Printf** to print text and variables, it using % and letter for datatype e.g %s for string and
