@@ -20,6 +20,9 @@ func main() {
 	// multiple variables can be declare once as well
 
 	var a, b, c int = 1, 2, 3
-	fmt.Println("Mutiple variables declarartions in one line,", a, b, c)
+	fName, age := "Bowofade", 45
+
+	fmt.Println("Multiple variables declarartions in one line,", a, b, c)
+	fmt.Printf("My name is %s and my age is %d\n", fName, age)
 
 }
