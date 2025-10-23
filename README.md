@@ -90,6 +90,23 @@ These types are built from basic types and include collections or structures.
 | `chan`    | `var ch chan int = make(chan int)` | Channel for goroutine communication.                                   | `%p` (pointer)        | `0xc0000a4000` |
 | `func`    | `var f func() = func() { fmt.Println("hi") }` | Function type.                                                | `%p`                  | `0x...` (address) |
 
+### Common Formatting Verbs
+- `%v`: Prints the value in default format (e.g., `15.5` for a float64).
+- `%#v`: Prints the value in Go syntax (e.g., `15.5` for float64, `"Hello World!"` for strings with quotes).
+- `%T`: Prints the type of the value (e.g., `float64` or `string`).
+- `%%`: Prints a literal percent sign (`%`).
+
+### Number Formatting Examples
+For integers, you can format them in different bases before printing the number:
+
+- **Decimal**: `fmt.Printf("Decimal: %d", 42)` → `Decimal: 42`
+- **Binary**: `fmt.Printf("Binary: %b", 42)` → `Binary: 101010`
+- **Octal**: `fmt.Printf("Octal: %o", 42)` → `Octal: 52`
+- **Hexadecimal (lowercase)**: `fmt.Printf("Hex: %x", 42)` → `Hex: 2a`
+- **Hexadecimal (uppercase)**: `fmt.Printf("Hex: %X", 42)` → `Hex: 2A`
+
+For floats, you can control precision: `fmt.Printf("Float: %.2f", 3.14159)` → `Float: 3.14`
+
 ### Additional Notes
 - **Default Verbs**: `%v` is a catch-all that works for most types, printing in a default format. `%#v` prints in Go syntax (useful for debugging).
 - **Value and Type Printing**: Use `%v` to print the value of a variable and `%T` to print its type (e.g., `fmt.Printf("Value: %v, Type: %T", x, x)`).
