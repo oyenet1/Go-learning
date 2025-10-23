@@ -92,6 +92,7 @@ These types are built from basic types and include collections or structures.
 
 ### Additional Notes
 - **Default Verbs**: `%v` is a catch-all that works for most types, printing in a default format. `%#v` prints in Go syntax (useful for debugging).
+- **Value and Type Printing**: Use `%v` to print the value of a variable and `%T` to print its type (e.g., `fmt.Printf("Value: %v, Type: %T", x, x)`).
 - **Pointers**: For any type, you can use `%p` to print the memory address if it's a pointer.
 - **Type Assertion**: Use `%T` to print the type of a value (e.g., `fmt.Printf("%T", value)`).
 - **Width and Precision**: Many verbs support width (e.g., `%10d`) and precision (e.g., `%.2f`) for formatting.
