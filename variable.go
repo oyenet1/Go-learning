@@ -25,4 +25,13 @@ func main() {
 	fmt.Println("Multiple variables declarartions in one line,", a, b, c)
 	fmt.Printf("My name is %s and my age is %d\n", fName, age)
 
+	// another way to name multiple variables is
+
+	var (
+		newAge  int    = 34
+		newName string = "Bowofade"
+	)
+
+	fmt.Printf("My new name is %s and my age is %d\n", newName, newAge)
+
 }
